@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love Story 🎬</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:black;
+    color:white;
+    overflow:hidden;
+}
+
+/* background cinematic */
+.bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background-size:cover;
+    background-position:center;
+    transition:1s;
+    filter:brightness(0.5);
+}
+
+/* center text */
+.center{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+}
+
+/* title */
+h1{
+    font-size:26px;
+    margin-bottom:20px;
+}
+
+/* subtitle */
+#text{
+    font-size:18px;
+    line-height:1.6;
+    max-width:320px;
+    margin:auto;
+}
+
+/* button */
+button{
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:#ff4b5c;
+    color:white;
+}
+
+/* fade */
+.fade{
+    animation:fade 1s;
+}
+@keyframes fade{
+    from{opacity:0}
+    to{opacity:1}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg" id="bg"></div>
+
+<div class="center">
+    <h1>Ko Nyi Zin 💙 Pyae Phyoe Aung</h1>
+    <div id="text"></div>
+    <button onclick="nextScene()">Next 🎬</button>
+</div>
+
+<script>
+
+/* scenes (ALL PLACES INCLUDED) */
+let scenes = [
+{
+text:"We were just strangers on Telegram… 💬",
+bg:"https://picsum.photos/800/1200?1"
+},
+{
+text:"Messages became conversations… and conversations became feelings… 💫",
+bg:"https://picsum.photos/800/1200?2"
+},
+{
+text:"Then one day… we met at Mya Lan Bus Stop… 🚏",
+bg:"https://picsum.photos/800/1200?3"
+},
+{
+text:"That moment… everything felt different… 💙",
+bg:"https://picsum.photos/800/1200?4"
+},
+{
+text:"We walked together… talking and smiling…",
+bg:"https://picsum.photos/800/1200?5"
+},
+{
+text:"Then we stopped to eat delicious ဒုတ်ထိုး… 🍢",
+bg:"https://picsum.photos/800/1200?6"
+},
+{
+text:"It wasn’t just food… it was a memory we would never forget… 💞",
+bg:"https://picsum.photos/800/1200?7"
+},
+{
+text:"And then… we went to Aung Taw Mu Pagoda… 🙏",
+bg:"https://picsum.photos/800/1200?8"
+},
+{
+text:"In that peaceful place… our hearts spoke silently…",
+bg:"https://picsum.photos/800/1200?9"
+},
+{
+text:"Maybe we made the same wish… to stay together forever… 💙",
+bg:"https://picsum.photos/800/1200?10"
+},
+{
+text:"From Telegram… to Mya Lan Bus Stop…",
+bg:"https://picsum.photos/800/1200?11"
+},
+{
+text:"From street food… to sacred prayers…",
+bg:"https://picsum.photos/800/1200?12"
+},
+{
+text:"Our story became something beautiful… something real… 💫",
+bg:"https://picsum.photos/800/1200?13"
+},
+{
+text:"It’s no longer you and me…",
+bg:"https://picsum.photos/800/1200?14"
+},
+{
+text:"It’s us… forever. 💙",
+bg:"https://picsum.photos/800/1200?15"
+}
+];
+
+let i=0;
+let j=0;
+
+/* typing effect */
+function type(){
+    if(j < scenes[i].text.length){
+        document.getElementById("text").innerHTML += scenes[i].text.charAt(j);
+        j++;
+        setTimeout(type,35);
+    }
+}
+
+/* show scene */
+function showScene(){
+    document.getElementById("bg").style.backgroundImage = "url('" + scenes[i].bg + "')";
+    document.getElementById("text").innerHTML="";
+    j=0;
+    type();
+}
+
+showScene();
+
+/* next */
+function nextScene(){
+    i++;
+    if(i < scenes.length){
+        showScene();
+    } else {
+        document.getElementById("text").innerHTML="💌 The End… or just the beginning? 💙";
+    }
+}
+
+</script>
+
+</body>
+</html>
